@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: creditdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  credit-service:
+    build: .
+    depends_on:
+      - db
+      - risk-central
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/creditdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      APP_JWT_SECRET: replace-me
+    ports:
+      - "8080:8080"
+
+  risk-central:
+    image: registry:2  # placeholder; ideally you create the risk service image
+    build:
+      context: ./risk-central-mock-service
+    ports:
+      - "8081:8081"
+
+volumes:
+  db-data:

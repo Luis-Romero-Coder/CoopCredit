@@ -1,0 +1,14 @@
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/domain/exception/DomainException.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/application/usecases/EvaluateCreditApplicationUseCase.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/domain/ports/out/RiskCentralPort.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/infrastructure/entities/AffiliateEntity.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/domain/model/CreditApplication.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/domain/model/Affiliate.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/infrastructure/entities/CreditApplicationEntity.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/CoopCredit.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/domain/exception/NotFoundException.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/application/usecases/CreateAffiliateUseCase.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/application/usecases/CreateCreditApplicationUseCase.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/infrastructure/entities/RiskEvaluationEntity.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/domain/exception/ValidationException.java
+/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/src/main/java/com/coopcredit/domain/model/RiskEvaluation.java

@@ -1,0 +1,14 @@
+com/coopcredit/domain/model/CreditApplication.class
+com/coopcredit/domain/ports/out/RiskCentralPort.class
+com/coopcredit/CoopCredit.class
+com/coopcredit/domain/exception/ValidationException.class
+com/coopcredit/domain/model/RiskEvaluation.class
+com/coopcredit/application/usecases/EvaluateCreditApplicationUseCase.class
+com/coopcredit/domain/exception/NotFoundException.class
+com/coopcredit/infrastructure/entities/RiskEvaluationEntity.class
+com/coopcredit/infrastructure/entities/CreditApplicationEntity.class
+com/coopcredit/domain/exception/DomainException.class
+com/coopcredit/application/usecases/CreateCreditApplicationUseCase.class
+com/coopcredit/infrastructure/entities/AffiliateEntity.class
+com/coopcredit/domain/model/Affiliate.class
+com/coopcredit/application/usecases/CreateAffiliateUseCase.class
