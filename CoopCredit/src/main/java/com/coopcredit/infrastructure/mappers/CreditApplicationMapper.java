@@ -10,7 +10,7 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring", uses = {RiskEvaluationMapper.class})
 public interface CreditApplicationMapper {
 
-    @Mapping(source = "affiliateId", target = "affiliateId")
+    @Mapping(source = "afiliateId", target = "affiliateId")
     @Mapping(source = "montoSolicitado", target = "amount")
     @Mapping(source = "plazoMeses", target = "termMonths")
     @Mapping(source = "tasaPropuesta", target = "rate")
@@ -19,7 +19,7 @@ public interface CreditApplicationMapper {
     @Mapping(source = "evaluacion", target = "evaluation")
     CreditApplicationEntity creditToEntity(CreditApplication credit);
 
-    @Mapping(source = "affiliateId", target = "affiliateId")
+    @Mapping(source = "affiliateId", target = "afiliateId")
     @Mapping(source = "amount", target = "montoSolicitado")
     @Mapping(source = "termMonths", target = "plazoMeses")
     @Mapping(source = "rate", target = "tasaPropuesta")
@@ -28,7 +28,7 @@ public interface CreditApplicationMapper {
     @Mapping(source = "evaluation", target = "evaluacion")
     CreditApplication entityToCredit(CreditApplicationEntity entity);
 
-    @Mapping(source = "affiliateId", target = "affiliateId")
+    @Mapping(source = "afiliateId", target = "affiliateId")
     @Mapping(source = "montoSolicitado", target = "amount")
     @Mapping(source = "plazoMeses", target = "termMonths")
     @Mapping(source = "estado", target = "status")

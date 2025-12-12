@@ -1,34 +1,35 @@
 package com.coopcredit.domain.model;
 
-import java.time.OffsetDateTime;
+
+import java.time.LocalDate;
 import java.util.Objects;
-import java.util.UUID;
+
 
 import com.coopcredit.domain.exception.ValidationException;
 
 public class RiskEvaluation {
-    private final UUID id;
+    private final Long id;
     private final String documento;
-    private final int score; // 300 - 950
+    private final int score;
     private final RiskLevel nivelRiesgo;
     private final String detalle;
-    private final OffsetDateTime evaluatedAt;
+    private final LocalDate evaluatedAt;
 
-    private RiskEvaluation(UUID id, String documento, int score, RiskLevel nivelRiesgo, String detalle, OffsetDateTime evaluatedAt) {
+    public RiskEvaluation(Long id, String documento, int score, RiskLevel nivelRiesgo, String detalle, LocalDate evaluatedAt) {
         validate(documento, score, nivelRiesgo);
-        this.id = id == null ? UUID.randomUUID() : id;
+        this.id = id;
         this.documento = documento;
         this.score = score;
         this.nivelRiesgo = nivelRiesgo;
         this.detalle = detalle == null ? "" : detalle;
-        this.evaluatedAt = evaluatedAt == null ? OffsetDateTime.now() : evaluatedAt;
+        this.evaluatedAt = evaluatedAt == null ? LocalDate.now() : evaluatedAt;
     }
 
     public static RiskEvaluation of(String documento, int score, RiskLevel nivelRiesgo, String detalle) {
         return new RiskEvaluation(null, documento, score, nivelRiesgo, detalle, null);
     }
 
-    public static RiskEvaluation of(UUID id, String documento, int score, RiskLevel nivelRiesgo, String detalle, OffsetDateTime evaluatedAt) {
+    public static RiskEvaluation of(Long id, String documento, int score, RiskLevel nivelRiesgo, String detalle, LocalDate evaluatedAt) {
         return new RiskEvaluation(id, documento, score, nivelRiesgo, detalle, evaluatedAt);
     }
 
@@ -44,7 +45,7 @@ public class RiskEvaluation {
         }
     }
 
-    public UUID getId() {
+    public Long getId() {
         return id;
     }
 
@@ -64,7 +65,7 @@ public class RiskEvaluation {
         return detalle;
     }
 
-    public OffsetDateTime getEvaluatedAt() {
+    public LocalDate getEvaluatedAt() {
         return evaluatedAt;
     }
 

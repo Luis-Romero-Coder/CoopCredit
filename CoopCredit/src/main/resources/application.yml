@@ -42,7 +42,7 @@ server:
 
 app:
   jwt:
-    secret: "your-super-secret-key-minimum-32-characters-long-here"
+    secret: "your-super-secret-key-minimum-32-characters-long-here-and-now-it-is-much-longer-for-hs512"
     expiration-ms: 3600000
   
   risk-central:

@@ -20,7 +20,7 @@ public class AuthController {
     private final PasswordEncoder passwordEncoder;
 
     public AuthController(AuthenticationManager authenticationManager, JwtService jwtService,
-                        CustomUserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
+            CustomUserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.userDetailsService = userDetailsService;
@@ -39,36 +39,60 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
-        Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
-        );
+        try {
+            Authentication authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword()));
 
-        UserDetails userDetails = (UserDetails) authentication.getPrincipal();
-        String token = jwtService.generateToken(userDetails);
+            UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+            String token = jwtService.generateToken(userDetails);
 
-        return ResponseEntity.ok(new LoginResponse(token, userDetails.getUsername()));
+            return ResponseEntity.ok(new LoginResponse(token, userDetails.getUsername()));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body(new ErrorResponse(e.getMessage()));
+        }
     }
 
     public static class RegisterRequest {
         private String username;
         private String password;
 
-        public String getUsername() { return username; }
-        public void setUsername(String username) { this.username = username; }
+        public String getUsername() {
+            return username;
+        }
 
-        public String getPassword() { return password; }
-        public void setPassword(String password) { this.password = password; }
+        public void setUsername(String username) {
+            this.username = username;
+        }
+
+        public String getPassword() {
+            return password;
+        }
+
+        public void setPassword(String password) {
+            this.password = password;
+        }
     }
 
     public static class LoginRequest {
         private String username;
         private String password;
 
-        public String getUsername() { return username; }
-        public void setUsername(String username) { this.username = username; }
+        public String getUsername() {
+            return username;
+        }
 
-        public String getPassword() { return password; }
-        public void setPassword(String password) { this.password = password; }
+        public void setUsername(String username) {
+            this.username = username;
+        }
+
+        public String getPassword() {
+            return password;
+        }
+
+        public void setPassword(String password) {
+            this.password = password;
+        }
     }
 
     public static class LoginResponse {
@@ -80,8 +104,13 @@ public class AuthController {
             this.username = username;
         }
 
-        public String getToken() { return token; }
-        public String getUsername() { return username; }
+        public String getToken() {
+            return token;
+        }
+
+        public String getUsername() {
+            return username;
+        }
     }
 
     public static class MessageResponse {
@@ -91,7 +120,9 @@ public class AuthController {
             this.message = message;
         }
 
-        public String getMessage() { return message; }
+        public String getMessage() {
+            return message;
+        }
     }
 
     public static class ErrorResponse {
@@ -101,6 +132,8 @@ public class AuthController {
             this.error = error;
         }
 
-        public String getError() { return error; }
+        public String getError() {
+            return error;
+        }
     }
 }

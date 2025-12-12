@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 @Service
 public class JwtService {
 
-    @Value("${app.jwt.secret:replace-me-with-secure-secret-key-minimum-32-characters}")
+    @Value("${app.jwt.secret:replace-me-with-secure-secret-key-minimum-32-characters-and-make-it-looooonger}")
     private String jwtSecret;
 
     @Value("${app.jwt.expiration-ms:3600000}")
@@ -39,11 +39,11 @@ public class JwtService {
         Date expiryDate = new Date(now.getTime() + jwtExpirationMs);
 
         return Jwts.builder()
-                .setClaims(claims)
-                .setSubject(subject)
-                .setIssuedAt(now)
-                .setExpiration(expiryDate)
-                .signWith(getSigningKey(), SignatureAlgorithm.HS512)
+                .claims(claims)
+                .subject(subject)
+                .issuedAt(now)
+                .expiration(expiryDate)
+                .signWith(getSigningKey(), Jwts.SIG.HS512)
                 .compact();
     }
 
@@ -58,11 +58,11 @@ public class JwtService {
 
     private Claims extractAllClaims(String token) {
         try {
-            return Jwts.parserBuilder()
-                    .setSigningKey(getSigningKey())
+            return Jwts.parser()
+                    .verifyWith(getSigningKey())
                     .build()
-                    .parseClaimsJws(token)
-                    .getBody();
+                    .parseSignedClaims(token)
+                    .getPayload();
         } catch (JwtException e) {
             throw new SecurityException("Invalid JWT token", e);
         }

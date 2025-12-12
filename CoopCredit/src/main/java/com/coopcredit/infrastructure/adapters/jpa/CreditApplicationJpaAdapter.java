@@ -9,7 +9,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Repository
 public class CreditApplicationJpaAdapter implements CreditApplicationRepositoryPort {
@@ -37,14 +36,14 @@ public class CreditApplicationJpaAdapter implements CreditApplicationRepositoryP
     }
 
     @Override
-    public Optional<CreditApplication> findById(UUID id) {
+    public Optional<CreditApplication> findById(Long id) {
         return repo.findById(id.toString().isEmpty() ? 0L : Long.parseLong(id.toString().split("-")[0]))
                 .map(mapper::entityToCredit);
     }
 
     @Override
-    public List<CreditApplication> findByAffiliateId(UUID affiliateId) {
-        return repo.findByAffiliateId(Long.parseLong(affiliateId.toString().split("-")[0]))
+    public List<CreditApplication> findByAfiliateId(Long afiliateId) {
+        return repo.findByAffiliateId(Long.parseLong(afiliateId.toString().split("-")[0]))
                 .stream()
                 .map(mapper::entityToCredit)
                 .toList();

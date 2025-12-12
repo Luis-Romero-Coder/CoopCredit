@@ -1,0 +1,39 @@
+2025-12-11 15:53:26 [main] INFO  com.coopcredit.CoopCredit - Starting CoopCredit using Java 17.0.17 with PID 145804 (/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/target/classes started by Coder in /home/Coder/Documentos/LHRC/CoopCredit)
+2025-12-11 15:53:26 [main] DEBUG com.coopcredit.CoopCredit - Running with Spring Boot v3.3.0, Spring v6.1.8
+2025-12-11 15:53:26 [main] INFO  com.coopcredit.CoopCredit - No active profile set, falling back to 1 default profile: "default"
+2025-12-11 15:53:26 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-12-11 15:53:26 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 90 ms. Found 2 JPA repository interfaces.
+2025-12-11 15:53:27 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-12-11 15:53:27 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-11 15:53:27 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.24]
+2025-12-11 15:53:27 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-11 15:53:27 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1461 ms
+2025-12-11 15:53:27 [main] ERROR o.s.b.w.e.tomcat.TomcatStarter - Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'jwtAuthenticationFilter' defined in file [/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/target/classes/com/coopcredit/infrastructure/security/JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'customUserDetailsService' defined in file [/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/target/classes/com/coopcredit/infrastructure/security/CustomUserDetailsService.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'securityConfig' defined in file [/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/target/classes/com/coopcredit/infrastructure/security/SecurityConfig.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtAuthenticationFilter': Requested bean is currently in creation: Is there an unresolvable circular reference?
+2025-12-11 15:53:27 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-12-11 15:53:27 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+2025-12-11 15:53:27 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-12-11 15:53:27 [main] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The dependencies of some of the beans in the application context form a cycle:
+
+┌─────┐
+|  jwtAuthenticationFilter defined in file [/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/target/classes/com/coopcredit/infrastructure/security/JwtAuthenticationFilter.class]
+↑     ↓
+|  customUserDetailsService defined in file [/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/target/classes/com/coopcredit/infrastructure/security/CustomUserDetailsService.class]
+↑     ↓
+|  securityConfig defined in file [/home/Coder/Documentos/LHRC/CoopCredit/CoopCredit/target/classes/com/coopcredit/infrastructure/security/SecurityConfig.class]
+└─────┘
+
+
+Action:
+
+Relying upon circular references is discouraged and they are prohibited by default. Update your application to remove the dependency cycle between beans. As a last resort, it may be possible to break the cycle automatically by setting spring.main.allow-circular-references to true.
+

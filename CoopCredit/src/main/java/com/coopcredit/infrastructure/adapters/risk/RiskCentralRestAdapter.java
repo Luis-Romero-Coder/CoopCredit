@@ -24,13 +24,12 @@ public class RiskCentralRestAdapter implements RiskCentralPort {
     @Override
     public RiskEvaluation evaluateRisk(String documento, BigDecimal monto, int plazo) {
         RiskEvaluationRequest request = new RiskEvaluationRequest(documento, monto.longValue(), plazo);
-        
+
         try {
             RiskEvaluationResponse response = restTemplate.postForObject(
                     riskCentralUrl + "/risk-evaluation",
                     request,
-                    RiskEvaluationResponse.class
-            );
+                    RiskEvaluationResponse.class);
 
             if (response == null) {
                 throw new RuntimeException("Empty response from risk central");
@@ -40,8 +39,7 @@ public class RiskCentralRestAdapter implements RiskCentralPort {
                     documento,
                     response.getScore(),
                     RiskLevel.valueOf(response.getNivelRiesgo()),
-                    response.getDetalle()
-            );
+                    response.getDetalle());
         } catch (Exception e) {
             throw new RuntimeException("Error evaluating risk: " + e.getMessage(), e);
         }
@@ -59,9 +57,17 @@ public class RiskCentralRestAdapter implements RiskCentralPort {
             this.plazo = plazo;
         }
 
-        public String getDocumento() { return documento; }
-        public Long getMonto() { return monto; }
-        public Integer getPlazo() { return plazo; }
+        public String getDocumento() {
+            return documento;
+        }
+
+        public Long getMonto() {
+            return monto;
+        }
+
+        public Integer getPlazo() {
+            return plazo;
+        }
     }
 
     public static class RiskEvaluationResponse {
@@ -70,9 +76,36 @@ public class RiskCentralRestAdapter implements RiskCentralPort {
         private String nivelRiesgo;
         private String detalle;
 
-        public String getDocumento() { return documento; }
-        public Integer getScore() { return score; }
-        public String getNivelRiesgo() { return nivelRiesgo; }
-        public String getDetalle() { return detalle; }
+        public String getDocumento() {
+            return documento;
+        }
+
+        public void setDocumento(String documento) {
+            this.documento = documento;
+        }
+
+        public Integer getScore() {
+            return score;
+        }
+
+        public void setScore(Integer score) {
+            this.score = score;
+        }
+
+        public String getNivelRiesgo() {
+            return nivelRiesgo;
+        }
+
+        public void setNivelRiesgo(String nivelRiesgo) {
+            this.nivelRiesgo = nivelRiesgo;
+        }
+
+        public String getDetalle() {
+            return detalle;
+        }
+
+        public void setDetalle(String detalle) {
+            this.detalle = detalle;
+        }
     }
 }

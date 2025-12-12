@@ -11,7 +11,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
-import java.util.UUID;
+
 
 @RestController
 @RequestMapping("/api/credit-applications")
@@ -29,7 +29,7 @@ public class CreditApplicationController {
     @PreAuthorize("hasRole('AFILIADO')")
     public ResponseEntity<CreditApplicationResponse> createApplication(@Valid @RequestBody CreditApplicationRequest request) {
         CreditApplication app = creditUseCases.createCreditApplication(
-                request.getAffiliateId(),
+                request.getAfiliateId(),
                 request.getAmount(),
                 request.getTermMonths(),
                 request.getRate()
@@ -39,21 +39,21 @@ public class CreditApplicationController {
 
     @PostMapping("/{id}/evaluate")
     @PreAuthorize("hasRole('ANALISTA')")
-    public ResponseEntity<CreditApplicationResponse> evaluateApplication(@PathVariable UUID id) {
+    public ResponseEntity<CreditApplicationResponse> evaluateApplication(@PathVariable Long id) {
         CreditApplication app = creditUseCases.evaluateCreditApplication(id);
         return ResponseEntity.ok(mapper.creditToResponse(app));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CreditApplicationResponse> getApplication(@PathVariable UUID id) {
+    public ResponseEntity<CreditApplicationResponse> getApplication(@PathVariable Long id) {
         return creditUseCases.findById(id)
                 .map(a -> ResponseEntity.ok(mapper.creditToResponse(a)))
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/affiliate/{affiliateId}")
-    public ResponseEntity<?> getApplicationsByAffiliate(@PathVariable UUID affiliateId) {
-        return ResponseEntity.ok(creditUseCases.findByAffiliateId(affiliateId)
+    @GetMapping("/afiliate/{afiliateId}")
+    public ResponseEntity<?> getApplicationsByAfiliate(@PathVariable Long afiliateId) {
+        return ResponseEntity.ok(creditUseCases.findByAfiliateId(afiliateId)
                 .stream()
                 .map(mapper::creditToResponse)
                 .toList());

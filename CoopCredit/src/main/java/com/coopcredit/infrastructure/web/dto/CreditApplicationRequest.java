@@ -2,12 +2,12 @@ package com.coopcredit.infrastructure.web.dto;
 
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
-import java.util.UUID;
+
 
 public class CreditApplicationRequest {
 
     @NotNull(message = "ID del afiliado es obligatorio")
-    private UUID affiliateId;
+    private Long afiliateId;
 
     @NotNull(message = "Monto solicitado es obligatorio")
     @DecimalMin(value = "0.01", message = "Monto debe ser mayor que 0")
@@ -25,8 +25,8 @@ public class CreditApplicationRequest {
     private BigDecimal rate;
 
     // Getters y Setters
-    public UUID getAffiliateId() { return affiliateId; }
-    public void setAffiliateId(UUID affiliateId) { this.affiliateId = affiliateId; }
+    public Long getAfiliateId() { return afiliateId; }
+    public void setAfiliateId(Long afiliateId) { this.afiliateId = afiliateId; }
 
     public BigDecimal getAmount() { return amount; }
     public void setAmount(BigDecimal amount) { this.amount = amount; }

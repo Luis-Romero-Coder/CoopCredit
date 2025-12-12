@@ -1,0 +1,51 @@
+-------------------------------------------------------------------------------
+Test set: com.coopcredit.domain.model.AfiliateTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.041 s <<< FAILURE! -- in com.coopcredit.domain.model.AfiliateTest
+com.coopcredit.domain.model.AfiliateTest.testCreateAfiliateSuccess -- Time elapsed: 0.022 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2000000> but was: <2000000.00>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at com.coopcredit.domain.model.AfiliateTest.testCreateAfiliateSuccess(AffiliateTest.java:31)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+com.coopcredit.domain.model.AfiliateTest.testCreateAfiliateWithEmptyDocument -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <com.coopcredit.domain.exception.ValidationException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at com.coopcredit.domain.model.AfiliateTest.testCreateAfiliateWithEmptyDocument(AffiliateTest.java:56)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: com.coopcredit.domain.exception.ValidationException: Documento es obligatorio.
+	at com.coopcredit.domain.model.Afiliate.<init>(Afiliate.java:21)
+	at com.coopcredit.domain.model.Afiliate.create(Afiliate.java:36)
+	at com.coopcredit.domain.model.AfiliateTest.lambda$testCreateAfiliateWithEmptyDocument$1(AffiliateTest.java:57)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+com.coopcredit.domain.model.AfiliateTest.testCreateAfiliateWithInvalidSalary -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <com.coopcredit.domain.exception.ValidationException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at com.coopcredit.domain.model.AfiliateTest.testCreateAfiliateWithInvalidSalary(AffiliateTest.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: com.coopcredit.domain.exception.ValidationException: Salario debe ser mayor que cero.
+	at com.coopcredit.domain.model.Afiliate.<init>(Afiliate.java:23)
+	at com.coopcredit.domain.model.Afiliate.create(Afiliate.java:36)
+	at com.coopcredit.domain.model.AfiliateTest.lambda$testCreateAfiliateWithInvalidSalary$0(AffiliateTest.java:44)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+

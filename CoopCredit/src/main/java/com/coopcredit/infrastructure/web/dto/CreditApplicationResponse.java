@@ -1,17 +1,18 @@
 package com.coopcredit.infrastructure.web.dto;
 
 import java.math.BigDecimal;
-import java.time.OffsetDateTime;
-import java.util.UUID;
+
+import java.time.LocalDate;
+
 
 public class CreditApplicationResponse {
 
-    private UUID id;
-    private UUID affiliateId;
+    private Long id;
+    private Long affiliateId;
     private BigDecimal amount;
     private Integer termMonths;
     private BigDecimal rate;
-    private OffsetDateTime requestedAt;
+    private LocalDate requestedAt;
     private String status;
     private RiskEvaluationDto evaluation;
     private String rejectionReason;
@@ -19,8 +20,8 @@ public class CreditApplicationResponse {
     // Constructores
     public CreditApplicationResponse() {}
 
-    public CreditApplicationResponse(UUID id, UUID affiliateId, BigDecimal amount, Integer termMonths, 
-                                     BigDecimal rate, OffsetDateTime requestedAt, String status) {
+    public CreditApplicationResponse(Long id, Long affiliateId, BigDecimal amount, Integer termMonths, 
+                                    BigDecimal rate, LocalDate requestedAt, String status) {
         this.id = id;
         this.affiliateId = affiliateId;
         this.amount = amount;
@@ -31,11 +32,11 @@ public class CreditApplicationResponse {
     }
 
     // Getters y Setters
-    public UUID getId() { return id; }
-    public void setId(UUID id) { this.id = id; }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public UUID getAffiliateId() { return affiliateId; }
-    public void setAffiliateId(UUID affiliateId) { this.affiliateId = affiliateId; }
+    public Long getAffiliateId() { return affiliateId; }
+    public void setAffiliateId(Long affiliateId) { this.affiliateId = affiliateId; }
 
     public BigDecimal getAmount() { return amount; }
     public void setAmount(BigDecimal amount) { this.amount = amount; }
@@ -46,8 +47,8 @@ public class CreditApplicationResponse {
     public BigDecimal getRate() { return rate; }
     public void setRate(BigDecimal rate) { this.rate = rate; }
 
-    public OffsetDateTime getRequestedAt() { return requestedAt; }
-    public void setRequestedAt(OffsetDateTime requestedAt) { this.requestedAt = requestedAt; }
+    public LocalDate getRequestedAt() { return requestedAt; }
+    public void setRequestedAt(LocalDate requestedAt) { this.requestedAt = requestedAt; }
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
